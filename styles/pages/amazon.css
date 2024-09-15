@@ -98,6 +98,8 @@
 .product-name {
   height: 40px;
   margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 15px;
 }
 
 .product-rating-container {
@@ -142,6 +144,9 @@
      be invisible. Use JavaScript to change the
      opacity and make it visible. */
   opacity: 0;
+}
+.added-to-cart-visible{
+  opacity: 1;
 }
 
 .added-to-cart img {
