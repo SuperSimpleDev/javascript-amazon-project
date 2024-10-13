@@ -1,4 +1,4 @@
-import {cart,cartUpdate} from '../data/cart.js';
+import {cart,cartUpdate, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {money} from './util/price.js';
 
@@ -55,28 +55,6 @@ products.forEach((product)=>{
     `
 })
 
-function addToCart(productId) {
-  let match;
-  let select = document.querySelector(`.js-quant-select-${productId}`);
-  
-  if (select) {
-          const quantity = Number(select.value);
-          match = cart.find(item => item.productId === productId);
-          
-          if (match) {
-              match.quantity += quantity;
-              console.log(cart);
-          } else {
-              cart.push({
-                  productId: productId,
-                  quantity: quantity
-              })
-              console.log(cart);;              
-            };
-  } else {
-      console.error(`Element with class .js-quant-select-${productId} not found.`);
-  }
-}
 
 document.querySelector('.products-grid').innerHTML = productsHtml;
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
