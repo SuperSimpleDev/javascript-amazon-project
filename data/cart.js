@@ -28,17 +28,25 @@ export function addToCart(productId) {
   }
 }
 
-export function cartUpdate(productId) {
-      let quant = 0;
+export function addCart(productId){
+  let quant = 0;
         cart.forEach((item) => {
             quant += item.quantity;
+})
+  return quant;}
+
+export function cartUpdate(productId) {
+      let quant = addCart(productId);
+        cart.forEach((item) => {
             document.querySelector('.cart-quantity').innerHTML = quant;
             document.querySelector(`.added-to-cart-${productId}`).innerHTML = '<img class="added" src="images/icons/checkmark.png"> Added';
   
         });
         setTimeout(() => {
           document.querySelector(`.added-to-cart-${productId}`).innerHTML = '';
-        },2000)
+        },2000);
+
+      return quant;
       }
 
 export function delCart(productId) {

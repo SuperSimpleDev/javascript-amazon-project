@@ -1,7 +1,6 @@
-import { cart,delCart } from "../data/cart.js";
+import { cart,delCart,addCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { money } from "./util/price.js"; //single dot means current directory
-
 
   let newHtml = '';
   cart.forEach((item) => {
@@ -12,6 +11,7 @@ import { money } from "./util/price.js"; //single dot means current directory
               match = prod;
           }
       });
+      document.querySelector('.checkout-header-middle-section').innerHTML = `Checkout (${addCart(product)})`;
 
 
       newHtml += `          
@@ -102,5 +102,8 @@ document.querySelectorAll('.delete-quantity-link').forEach((link) => {
         //delete cart[cart.findIndex((item) => item.productId === productId)]; no idea why this doesn't work
         delCart(productId);
         document.querySelector('.js-del-' + productId).remove();
+        document.querySelector('.checkout-header-middle-section').innerHTML = `Checkout (${addCart(productId)})`;
     });
 });
+
+
