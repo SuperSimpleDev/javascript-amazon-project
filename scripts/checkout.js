@@ -2,6 +2,30 @@ import { cart,delCart,addCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { money } from "./util/price.js"; //single dot means current directory
 
+function totalPrice(){
+  let total = 0;
+  cart.forEach((item) => {
+    const product = item.productId;
+    let match;
+    products.forEach((prod) => {
+      if (prod.id === product) {
+        match = prod;
+      }
+    });
+    total += Number(match.priceCents * item.quantity);
+  });
+  return (total/100).toFixed(2);
+}
+
+function itemUpdate(){
+  let total = 0;
+  document.querySelector('.payment-summary-row').innerHTML = `
+  <div>Items (${addCart()})</div>`
+}
+
+function totalUpdate(){
+  document.querySelector('.payment-summary-money').innerHTML = `$${totalPrice()}`
+
   let newHtml = '';
   cart.forEach((item) => {
       const product = item.productId;
@@ -35,8 +59,9 @@ import { money } from "./util/price.js"; //single dot means current directory
                     <span>
                       Quantity: <span class="quantity-label">${item.quantity}</span>
                     </span>
-                    <span class="update-quantity-link link-primary">
+                    <span class="update-quantity-link link-primary" data-product-Id = "${product}">
                       Update
+                      <input type="number" class="quantity-input-${product}" value="${item.quantity}">
                     </span>
                     <span class="delete-quantity-link link-primary" data-product-Id = "${product}">
                       Delete
@@ -103,7 +128,18 @@ document.querySelectorAll('.delete-quantity-link').forEach((link) => {
         delCart(productId);
         document.querySelector('.js-del-' + productId).remove();
         document.querySelector('.checkout-header-middle-section').innerHTML = `Checkout (${addCart(productId)})`;
+        itemUpdate();
+        totalUpdate();
     });
 });
 
-
+document.querySelectorAll('.update-quantity-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    console.log('update clicked');
+    const productId = link.getAttribute('data-product-id');
+    
+  })
+})
+}
+itemUpdate();
+totalUpdate();
